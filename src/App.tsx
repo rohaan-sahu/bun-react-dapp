@@ -1,44 +1,57 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { ConnectionProvider, WalletProvider } from '@solana/wallet-adapter-react';
+import {
+    WalletModalProvider,
+  } from '@solana/wallet-adapter-react-ui';
 
-import { APITester } from "./APITester";
+// Default styles that can be overridden by your app
+import '@solana/wallet-adapter-react-ui/styles.css';
+
 import "./index.css";
-import logo from "./logo.svg";
-import reactLogo from "./react.svg";
 import Navbar from "@/Components/NavBar";
 import About from "pages/About";
+import Api from "@pages/Api";
+import Portfolio from "./Components/Portfolio";
 
+//dotenv.config();
 
 function Home() {
+
   return (
     <>
     <div className="app">
-      <div className="logo-container">
-        <img src={logo} alt="Bun Logo" className="logo bun-logo" />
-        <img src={reactLogo} alt="React Logo" className="logo react-logo" />
-      </div>
-
-      <h1>Bun + React</h1>
-      <p>
-        Edit <code>src/App.tsx</code> and save to test HMR
-      </p>
-      <APITester />
+      <Portfolio />
+      <h1>Home</h1>
+      <p>Balance, Send functionility to go gere</p>
     </div>
     </>
   )
 }
 
+
 export function App() {
+  const endpoint="https://mainnet.helius-rpc.com/?api-key=1d4c3e2f-d1f3-4fe0-8c28-dabf14d2a6d1"
+
   return (
     <>
       <BrowserRouter>
-        <Navbar/>
-        <Routes>
-          <Route path="/" element={<Home/>}/>
-          <Route path="/about" element={<About/>}/>
-        </Routes>
+        <ConnectionProvider endpoint={endpoint}>
+          <WalletProvider wallets={[]} autoConnect>
+            <WalletModalProvider>
+              <Navbar/>
+                <Routes>
+                  <Route path="/" element={<Home/>}/>
+                  <Route path="/about" element={<About/>}/>
+                  <Route path="/api" element={<Api/>}/>
+                </Routes>
+            </WalletModalProvider>
+          </WalletProvider>
+        </ConnectionProvider>
       </BrowserRouter>
     </>
   );
 }
+
+
 
 export default App;

@@ -1,9 +1,9 @@
-import { useRef, type FormEvent } from "react";
+import { useRef, type FormEvent, type SubmitEvent } from "react";
 
 export function APITester() {
   const responseInputRef = useRef<HTMLTextAreaElement>(null);
 
-  const testEndpoint = async (e: FormEvent<HTMLFormElement>) => {
+  const testEndpoint = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     try {
